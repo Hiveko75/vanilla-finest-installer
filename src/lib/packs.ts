@@ -1,5 +1,5 @@
 // Which Vanilla Finest versions the installer offers: per edition and Minecraft version, the newest
-// pack version (the newest release when there is one).
+// release. With beta and alpha versions shown, the newest pack version of any kind.
 import flexver_compare from './flexver';
 import type { Version, VersionFile } from './modrinth';
 
@@ -43,17 +43,18 @@ function packFile(v: Version): VersionFile | undefined {
 }
 
 function better(a: PackChoice, b: PackChoice): boolean {
-	const aRelease = a.version.version_type === 'release';
-	const bRelease = b.version.version_type === 'release';
-	if (aRelease !== bRelease) return aRelease;
 	return a.version.date_published > b.version.date_published;
 }
 
-/** Per edition, one choice per Minecraft version, newest Minecraft version first. */
-export function packChoices(versions: Version[]): Record<Edition, PackChoice[]> {
+/**
+ * Per edition, one choice per Minecraft version, newest Minecraft version first. Only releases, unless
+ * `showPreReleases` is on: then beta and alpha versions count too, and the newest version wins.
+ */
+export function packChoices(versions: Version[], showPreReleases = false): Record<Edition, PackChoice[]> {
 	const best: Record<Edition, Map<string, PackChoice>> = { vanilla: new Map(), creative: new Map() };
 	for (const version of versions) {
 		if (version.loaders.length > 0 && !version.loaders.includes('fabric')) continue;
+		if (!showPreReleases && version.version_type !== 'release') continue;
 		const file = packFile(version);
 		if (!file || !file.hashes.sha512) continue;
 		const edition = editionOf(version);

@@ -9,7 +9,7 @@
 		type InstalledMetadata,
 		type RemoveResult
 	} from '$lib/installer';
-	import { get_project, list_versions, PROJECT_ID, PROJECT_URL } from '$lib/modrinth';
+	import { get_project, list_versions, PROJECT_ID, PROJECT_URL, type Version } from '$lib/modrinth';
 	import {
 		EDITIONS,
 		JAVA_FLAGS,
@@ -77,17 +77,17 @@
 		}
 	});
 
-	// Versions from Modrinth: per edition, the newest pack for each Minecraft version.
-	let choices: Record<Edition, PackChoice[]> | undefined = undefined;
+	// Versions from Modrinth: per edition, the newest pack for each Minecraft version. Only releases,
+	// unless the player switches on beta and alpha versions.
+	let versions: Version[] | undefined = undefined;
+	let showPreReleases = false;
 	let loadError: string | undefined = undefined;
 	let edition: Edition = 'vanilla';
 	let mcVersion = '';
 	list_versions(PROJECT_ID)
-		.then((versions) => {
-			choices = packChoices(versions);
-			mcVersion = choices[edition][0]?.mcVersion ?? '';
-		})
+		.then((v) => (versions = v))
 		.catch((e) => (loadError = String(e)));
+	$: choices = versions ? packChoices(versions, showPreReleases) : undefined;
 
 	$: editionChoices = choices ? choices[edition] : [];
 	$: if (choices && !editionChoices.some((c) => c.mcVersion == mcVersion)) {
@@ -342,6 +342,10 @@
 					{/if}
 				</select>
 			</div>
+			<label class="flex flex-row gap-2 items-center text-sm text-subtext0 cursor-pointer">
+				<input type="checkbox" class="accent-blue" bind:checked={showPreReleases} />
+				<span>{$trans('ui.show-pre-releases')}</span>
+			</label>
 			<div class="flex flex-col gap-1">
 				<label for="memory" class="flex flex-row justify-between">
 					<span>{$trans('ui.memory')}</span>

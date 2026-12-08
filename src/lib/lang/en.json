@@ -10,6 +10,7 @@
 	"ui.help-tooltip": "Vanilla Finest on Modrinth",
 	"ui.loading-versions": "Loading versions...",
 	"ui.no-versions": "No version available",
+	"ui.show-pre-releases": "Also show beta and alpha versions",
 	"ui.load-error": "Could not load the versions from Modrinth: {{errorMessage}}",
 	"ui.edition": "Edition",
 	"ui.edition-vanilla": "Vanilla",

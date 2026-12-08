@@ -10,6 +10,7 @@
 	"ui.help-tooltip": "A Vanilla Finest a Modrinthon",
 	"ui.loading-versions": "Verziók betöltése...",
 	"ui.no-versions": "Nincs elérhető verzió",
+	"ui.show-pre-releases": "Béta és alfa verziók megjelenítése",
 	"ui.load-error": "Nem sikerült betölteni a verziókat a Modrinthról: {{errorMessage}}",
 	"ui.edition": "Kiadás",
 	"ui.edition-vanilla": "Vanilla",
