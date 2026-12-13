@@ -1,7 +1,7 @@
 # Vanilla Finest Installer
 
 Installs the [Vanilla Finest](https://modrinth.com/modpack/vanilla-finest-survival) modpacks into the
-official Minecraft Launcher, with a simple window: pick the edition (Vanilla or Creative) and the
+official Minecraft Launcher, with a simple window: pick the edition (Vanilla, Creative or Essential) and the
 Minecraft version, set the memory, and click Install.
 
 Based on [Fabulously Optimized's installer](https://github.com/Fabulously-Optimized/vanilla-installer-rust)
@@ -12,10 +12,11 @@ by Skye (MIT). Thank you!
 - Lists the Vanilla Finest versions from Modrinth: for each edition and Minecraft version, the newest
   pack version.
 - Installs each one into **its own folder** inside `.minecraft`, named like its launcher installation:
-  `Vanilla Finest 26.3` (Vanilla) or `Vanilla Finest 26.3 Creative` (Creative). Worlds, settings and
+  `Vanilla Finest 26.3` (Vanilla), `Vanilla Finest 26.3 Creative` (Creative) or `Vanilla Finest 26.3 Essential`
+  (Essential, offered only for Minecraft versions that have an Essential edition). Worlds, settings and
   mods stay separate from normal Minecraft and from other versions.
 - Adds the installation to the Minecraft Launcher, with the Vanilla Finest icon, Fabric, and the Java
-  arguments: the memory from the slider (Vanilla at least 6 GB, Creative 8 to 16 GB) and
+  arguments: the memory from the slider (Vanilla and Essential at least 6 GB, Creative 8 to 16 GB) and
   `-XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+PerfDisableSharedMem`.
 - On the first install, sets Vanilla Finest Helper to keep screenshots, schematics, replays and
   blueprints in the launcher's `.minecraft` folder, next to the normal Minecraft ones.

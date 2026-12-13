@@ -89,6 +89,12 @@
 		.catch((e) => (loadError = String(e)));
 	$: choices = versions ? packChoices(versions, showPreReleases) : undefined;
 
+	// Essential only shows up once Modrinth has an Essential version (with the beta/alpha switch, also those).
+	$: shownEditions = EDITIONS.filter(
+		(e) => e != 'essential' || (choices != undefined && choices[e].length > 0)
+	);
+	$: if (!shownEditions.includes(edition)) edition = 'vanilla';
+
 	$: editionChoices = choices ? choices[edition] : [];
 	$: if (choices && !editionChoices.some((c) => c.mcVersion == mcVersion)) {
 		mcVersion = editionChoices[0]?.mcVersion ?? '';
@@ -96,7 +102,7 @@
 	$: choice = editionChoices.find((c) => c.mcVersion == mcVersion);
 	$: name = choice ? installName(edition, choice.mcVersion) : '';
 
-	// Memory: Vanilla at least 6 GB, Creative 8 to 16 GB, and 2 GB left for the system.
+	// Memory: Vanilla and Essential at least 6 GB, Creative 8 to 16 GB, and 2 GB left for the system.
 	let totalGb: number | undefined = undefined;
 	get_total_memory()
 		.then((bytes) => (totalGb = bytes / 1024 ** 3))
@@ -305,8 +311,12 @@
 			{#if loadError}
 				<div class="text-center text-red">{$trans('ui.load-error', { errorMessage: loadError })}</div>
 			{/if}
-			<div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label={$trans('ui.edition')}>
-				{#each EDITIONS as e}
+			<div
+				class="grid {shownEditions.length == 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-2"
+				role="radiogroup"
+				aria-label={$trans('ui.edition')}
+			>
+				{#each shownEditions as e}
 					<button
 						role="radio"
 						aria-checked={edition == e}

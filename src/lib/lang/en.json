@@ -15,6 +15,7 @@
 	"ui.edition": "Edition",
 	"ui.edition-vanilla": "Vanilla",
 	"ui.edition-creative": "Creative",
+	"ui.edition-essential": "Essential",
 	"ui.minecraft-version": "Minecraft",
 	"ui.memory": "Memory for the game",
 	"ui.memory-hint": "This computer has {{total}} GB of memory.",

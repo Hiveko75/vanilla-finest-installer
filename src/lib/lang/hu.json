@@ -15,6 +15,7 @@
 	"ui.edition": "Kiadás",
 	"ui.edition-vanilla": "Vanilla",
 	"ui.edition-creative": "Creative",
+	"ui.edition-essential": "Essential",
 	"ui.minecraft-version": "Minecraft",
 	"ui.memory": "Memória a játéknak",
 	"ui.memory-hint": "Ebben a gépben {{total}} GB memória van.",
