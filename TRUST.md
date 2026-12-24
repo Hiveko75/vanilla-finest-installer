@@ -12,6 +12,7 @@
    `raw.githubusercontent.com` and `gitlab.com`. Files already present with the right hash are kept.
 1. It copies the pack's settings and bundled files (`overrides`). A file the player changed since the
    last install is kept; one the new version no longer has is removed unless the player changed it.
+   `config/packed_packs/__version.json` is always written: it tells Modpack Setup that there was an update.
 1. On the first install it sets `homefolders.enabled=true` in `config/vanilla-finest-helper.properties`
    (Modpack Setup then points screenshots, schematics, replays and blueprints at the launcher's
    `.minecraft` folder on the first start, and renames the file to `modpack-setup.properties`).

@@ -329,6 +329,10 @@ pub fn set_or_create_profile(
     Some(())
 }
 
+/// The modpack ships this file with version 0, and the game sets it to 1. It is written on every install, so that
+/// Modpack Setup notices the update and applies the player's resource pack profile again.
+const UPDATE_SIGNAL: &str = "config/packed_packs/__version.json";
+
 const SHARED_FOLDERS_COMMENT: &str =
     "# Set by the Vanilla Finest installer: on the first start, screenshots, schematics, replays and blueprints go to the launcher's .minecraft folder";
 
@@ -522,7 +526,7 @@ pub async fn install(
         let abs = game_dir.join(&rel);
         if let Some(old_hash) = previous.overrides.get(&k) {
             if let Some(disk_hash) = file_sha256_hex(&abs).await {
-                if &disk_hash != old_hash {
+                if &disk_hash != old_hash && k != UPDATE_SIGNAL {
                     // changed by the player: keep it, and keep remembering the original hash
                     overrides.insert(k, old_hash.clone());
                     continue;
