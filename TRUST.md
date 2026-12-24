@@ -13,8 +13,8 @@
 1. It copies the pack's settings and bundled files (`overrides`). A file the player changed since the
    last install is kept; one the new version no longer has is removed unless the player changed it.
 1. On the first install it sets `homefolders.enabled=true` in `config/vanilla-finest-helper.properties`
-   (Modpack Helper then points screenshots, schematics, replays and blueprints at the launcher's
-   `.minecraft` folder on the first start).
+   (Modpack Setup then points screenshots, schematics, replays and blueprints at the launcher's
+   `.minecraft` folder on the first start, and renames the file to `modpack-setup.properties`).
 1. It downloads Fabric's version file from Fabric's metadata server into the launcher's `versions`
    folder. The launcher itself downloads the libraries and uses its own Java.
 1. It adds or updates the installation in `launcher_profiles.json` (name, icon, game folder, Fabric
@@ -26,7 +26,7 @@
 
 1. It removes the installation from `launcher_profiles.json`.
 1. It deletes every file `vanilla-finest-installer.json` lists (the downloaded files and the files
-   copied from the pack, including settings the player changed), Modpack Helper's settings
+   copied from the pack, including settings the player changed), Modpack Setup's settings
    file, and `vanilla-finest-installer.json` itself. Files in `saves` are never deleted.
 1. It deletes Fabric's version folder in `versions` if no other installation in the launcher uses
    that version.
