@@ -19,7 +19,7 @@ export interface InstallRequest {
 	/** Folder inside .minecraft. */
 	gameDir: string;
 	javaArgs?: string;
-	/** Screenshots etc. in .minecraft on the first install (Vanilla Finest Helper). */
+	/** Screenshots etc. in .minecraft on the first install (Modpack Helper). */
 	sharedFolders: boolean;
 	metadata: InstalledMetadata;
 }

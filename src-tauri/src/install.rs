@@ -40,7 +40,7 @@ pub struct InstallRequest {
     /// Java arguments for the installation (memory and GC flags).
     pub java_args: Option<String>,
     /// Point screenshots, schematics, replays and blueprints at .minecraft on the first install
-    /// (Vanilla Finest Helper's Home folders module).
+    /// (Modpack Helper's Home folders module).
     pub shared_folders: bool,
     /// Stored in the installer's file (pack version, edition, ...).
     pub metadata: serde_json::Value,
@@ -332,7 +332,7 @@ pub fn set_or_create_profile(
 const SHARED_FOLDERS_COMMENT: &str =
     "# Set by the Vanilla Finest installer: on the first start, screenshots, schematics, replays and blueprints go to the launcher's .minecraft folder";
 
-/// Sets `homefolders.enabled=true` in Vanilla Finest Helper's settings file, keeping its other lines.
+/// Sets `homefolders.enabled=true` in Modpack Helper's settings file, keeping its other lines.
 async fn enable_shared_folders(game_dir: &Path) -> anyhow::Result<PathBuf> {
     let rel = PathBuf::from("config").join("vanilla-finest-helper.properties");
     let path = game_dir.join(&rel);
@@ -552,7 +552,7 @@ pub async fn install(
     if first_install && req.shared_folders {
         let rel = enable_shared_folders(&game_dir)
             .await
-            .context("Failed to write Vanilla Finest Helper's settings")?;
+            .context("Failed to write Modpack Helper's settings")?;
         // Only tracked when the pack itself has this file; otherwise it is left alone on updates.
         if overrides.contains_key(&key(&rel)) {
             if let Some(h) = file_sha256_hex(&game_dir.join(&rel)).await {
@@ -667,7 +667,7 @@ pub async fn uninstall(profile_id: &str, game_dir_name: &str) -> anyhow::Result<
         }
     }
     let _ = tokio::fs::remove_file(game_dir.join(META_FILE)).await;
-    // Vanilla Finest Helper's settings (the installer wrote them on the first install; the mods that
+    // Modpack Helper's settings (the installer wrote them on the first install; the mods that
     // used them are gone now).
     let _ = tokio::fs::remove_file(game_dir.join("config").join("vanilla-finest-helper.properties")).await;
 

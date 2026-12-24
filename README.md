@@ -18,7 +18,7 @@ by Skye (MIT). Thank you!
 - Adds the installation to the Minecraft Launcher, with the Vanilla Finest icon, Fabric, and the Java
   arguments: the memory from the slider (Vanilla and Essential at least 6 GB, Creative 8 to 16 GB) and
   `-XX:+UseZGC -XX:+ZGenerational -XX:+AlwaysPreTouch -XX:+PerfDisableSharedMem`.
-- On the first install, sets Vanilla Finest Helper to keep screenshots, schematics, replays and
+- On the first install, sets Modpack Helper to keep screenshots, schematics, replays and
   blueprints in the launcher's `.minecraft` folder, next to the normal Minecraft ones.
 - Installing again updates the pack: files the new version no longer has are removed, files that are
   already right are not downloaded again, and settings files the player changed are kept. Files the
